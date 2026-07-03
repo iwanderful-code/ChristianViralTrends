@@ -148,6 +148,15 @@ export default function CheckoutModal() {
         : (import.meta.env.VITE_RAZORPAY_PRO_BUTTON_ID || "pl_T6cI7Vz6ZWCHTo");
         
       btnScript.setAttribute("data-subscription_button_id", buttonId);
+
+      const planId = checkoutSelectedTier === "enterprise"
+        ? (import.meta.env.VITE_RAZORPAY_PLAN2_ID || "")
+        : (import.meta.env.VITE_RAZORPAY_PLAN1_ID || "");
+
+      if (planId) {
+        btnScript.setAttribute("data-plan_id", planId);
+      }
+
       btnScript.setAttribute("data-button_theme", "brand-color");
       btnScript.async = true;
       
